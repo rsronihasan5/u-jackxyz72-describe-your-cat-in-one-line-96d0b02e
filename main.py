@@ -15,6 +15,9 @@ LINE = (
 
 
 def main() -> None:
+    # Self-check: the kit gates on one line of 1-200 characters.
+    assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} chars, gate is 1-200"
+    assert "\n" not in LINE, "entry must be a single line"
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "entry.txt"
